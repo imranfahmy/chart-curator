@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<!-- Privacy lock (v0.5.1): the panel may load only its own files and Microsoft's Office library, and may send nothing anywhere else. See README, "Privacy lock". -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://appsforoffice.microsoft.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://appsforoffice.microsoft.com; frame-src https://appsforoffice.microsoft.com; child-src https://appsforoffice.microsoft.com; worker-src 'none'; object-src 'none'; media-src 'none'; manifest-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Chart Curator</title>
+<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+<link rel="stylesheet" href="taskpane.css">
+</head>
+<body>
+<header class="mast">
+  <h1>The Chart Curator</h1>
+  <span class="caps">For Excel</span>
+</header>
+
+<main>
+  <section aria-labelledby="h-restyle">
+    <h2 id="h-restyle">Restyle a chart</h2>
+    <div class="sheet" id="plate"><i class="cm tl" aria-hidden="true"></i><i class="cm tr" aria-hidden="true"></i><i class="cm bl" aria-hidden="true"></i><i class="cm br" aria-hidden="true"></i>
+      <div class="wall" aria-live="polite">
+        <p class="lno" id="selNo">Selected chart</p>
+        <p class="lname" id="sel">No chart selected</p>
+        <p class="lmed" id="selMeta">Click a chart in the sheet.</p>
+      </div>
+    </div>
+    <button class="btn primary" id="restyle" type="button">Restyle selected chart</button>
+    <p class="hint after">Changes below redraw the selected chart as you make them.</p>
+    <div class="tkslot" id="ticketSlot"></div>
+    <nav class="tabs" id="tabs" role="tablist" aria-label="Settings" hidden></nav>
+    <div class="tabs-body" id="tabsBody"></div>
+  </section>
+
+  <section aria-labelledby="h-new">
+    <h2 id="h-new">New chart from cells <span class="aside">Selected <span id="cells" class="mono">none</span></span></h2>
+    <label class="field"><span class="k">Type</span>
+      <select id="newType">
+        <option value="best">Best fit for the cells</option>
+        <option value="column">Clustered column</option>
+        <option value="stacked">Stacked column</option>
+        <option value="stacked100">100% stacked column</option>
+        <option value="bar">Horizontal bar</option>
+        <option value="line">Line</option>
+        <option value="area">Area</option>
+        <option value="combo">Column + line</option>
+        <option value="waterfall">Waterfall</option>
+        <option value="doughnut">Doughnut</option>
+        <option value="scatter">Scatter</option>
+        <option value="bubble">Bubble</option>
+      </select></label>
+    <label class="field"><span class="k">Size</span>
+      <select id="newSize">
+        <option value="full">Full, 30 × 12 cm</option>
+        <option value="half" selected>Half, 14.5 × 10 cm</option>
+        <option value="third">Third, 9.5 × 8 cm</option>
+        <option value="quarter">Quarter, 14.5 × 5.5 cm</option>
+      </select></label>
+    <button class="btn" id="insert" type="button">Insert styled chart</button>
+  </section>
+
+  <p class="msg" id="msg" role="status" aria-live="polite"></p>
+</main>
+
+<footer>
+  <p class="ci-credit">Claude + Imran</p>
+</footer>
+
+<script src="core.js"></script>
+<script src="bridge.js"></script>
+<script src="panel.js"></script>
+<script src="taskpane.js"></script>
+</body>
+</html>
